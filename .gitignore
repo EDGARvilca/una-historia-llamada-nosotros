@@ -1,1 +1,6 @@
 .claude/
+android/build/
+android/app/assets/
+android/*.jks
+android/keystore.pass
+*.apk

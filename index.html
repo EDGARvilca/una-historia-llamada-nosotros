@@ -640,6 +640,10 @@ body.light #chapterTag{color:#8a5a2c;text-shadow:none}
     if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)){ e.preventDefault(); tPrev(); }
   });
 
+  /* ---------- puente con la app de Android ---------- */
+  window.miLuiBack = () => { if (!started || cur <= 0) return false; prev(); return true; };
+  window.miLuiPause = () => { if (!song.paused){ song.pause(); sbtn.classList.remove('playing'); } };
+
   /* ---------- inicio ---------- */
   $('#startBtn').addEventListener('click', () => {
     started = true;
