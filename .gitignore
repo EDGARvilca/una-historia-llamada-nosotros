@@ -4,3 +4,4 @@ android/app/assets/
 android/*.jks
 android/keystore.pass
 *.apk
+*.idsig
