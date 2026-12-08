@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0a09">
+<title>Una historia llamada nosotros · Para Gimena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Caveat:wght@400;500&family=Great+Vibes&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0a09; --gold:#d8b77a; --gold2:#f0d9a8; --cream:#f4ecdc; --rose:#e8b4a6;
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Jost', 'Segoe UI', sans-serif;
+  --hand:'Caveat', 'Segoe Script', cursive;
+  --sign:'Great Vibes', 'Segoe Script', cursive;
+  --vh:1vh;
+}
+@supports (height:100dvh){:root{--vh:1dvh}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink)}
+body{color:var(--cream);font-family:var(--serif);font-weight:300;-webkit-font-smoothing:antialiased;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+img,video{display:block}
+
+/* ---------- fondos por atmósfera ---------- */
+.bg{position:fixed;inset:0;opacity:0;transition:opacity 1.6s ease;z-index:0}
+.bg.on{opacity:1}
+.bg[data-t=c1]{background:#0b0a09}
+.bg[data-t=c1] img{width:100%;height:100%;object-fit:cover;opacity:.17;filter:blur(2px) grayscale(.4);animation:drift 40s ease-in-out infinite alternate}
+.bg[data-t=night]{background:radial-gradient(ellipse at 50% 35%,#1a1511 0%,#0b0a09 70%)}
+.bg[data-t=trail]{background:radial-gradient(ellipse at 50% 30%,#171a10 0%,#0c0d09 70%)}
+.bg[data-t=sepia]{background:radial-gradient(ellipse at 50% 30%,#24190e 0%,#0e0a06 70%)}
+.bg[data-t=rose]{background:radial-gradient(ellipse at 50% 20%,#24151a 0%,#0d0a0a 70%)}
+.bg[data-t=paper]{background:radial-gradient(ellipse at 30% 20%,#faf3e3 0%,#efe4cc 60%,#e2d3b3 100%)}
+.bg[data-t=dawn]{background:linear-gradient(170deg,#f8e6c6 0%,#f5cfa2 45%,#eeb08c 80%,#d99482 100%)}
+.bg[data-t=finale]{background:#070605}
+.bg[data-t=finale] img{width:100%;height:100%;object-fit:cover;opacity:.2;filter:blur(6px) grayscale(.3)}
+@keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.2) translateY(-3%)}}
+
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:40;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* ---------- diapositivas ---------- */
+.slide{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--vh)*2.4);
+  padding:calc(env(safe-area-inset-top) + 58px) 20px calc(env(safe-area-inset-bottom) + 86px);text-align:center;
+  opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.slide.active{opacity:1;visibility:visible}
+.slide[data-theme=paper],.slide[data-theme=dawn]{color:#3a2418}
+
+.r{opacity:0;transform:translateY(18px);filter:blur(5px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1),filter 1.3s ease}
+.slide.active .r{opacity:1;transform:none;filter:none;transition-delay:.35s}
+.slide.active .d1{transition-delay:.85s}.slide.active .d2{transition-delay:1.35s}.slide.active .d3{transition-delay:1.85s}.slide.active .d4{transition-delay:2.3s}
+
+/* textos */
+.line{font-size:clamp(23px,5.8vw,42px);line-height:1.38;max-width:800px;font-weight:300}
+.line.big{font-size:clamp(32px,8.6vw,70px);line-height:1.12;font-style:italic;color:var(--gold2)}
+.line.small{font-size:clamp(20px,4.8vw,28px);font-style:italic;opacity:.8}
+.slide.active .line.small{opacity:.8}
+.gold{color:var(--gold2)}
+[data-theme=dawn] .line.big{color:#a0522d}
+[data-theme=dawn] .gold{color:#a0522d}
+@media (max-width:720px){.line:not(.big) br{display:none}}
+
+/* tarjetas de capítulo */
+.num{font-family:var(--sans);font-size:11px;letter-spacing:.6em;text-transform:uppercase;color:var(--gold)}
+.roman{font-size:clamp(90px,28vw,210px);font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(216,183,122,.6)}
+.card h2{font-weight:300;font-style:italic;font-size:clamp(28px,7.4vw,56px);max-width:860px;line-height:1.14}
+[data-theme=sepia] .roman{-webkit-text-stroke-color:rgba(230,170,100,.6)}
+[data-theme=paper] .num,[data-theme=dawn] .num{color:#a0662f}
+[data-theme=paper] .roman,[data-theme=dawn] .roman{-webkit-text-stroke-color:rgba(160,102,47,.6)}
+.lead{font-style:italic;font-size:clamp(19px,4.6vw,26px);opacity:.75}
+.hint{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.95}}
+
+/* fotos */
+.ph{position:relative;overflow:hidden;background:#1a1410;box-shadow:0 30px 60px -30px rgba(0,0,0,.85);flex:none}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 9s cubic-bezier(.15,.6,.2,1)}
+.slide.active .ph img{transform:scale(1)}
+.ph[data-date]::after{content:attr(data-date);position:absolute;right:10px;bottom:8px;font-family:'Courier New',monospace;
+  font-size:11px;letter-spacing:.1em;color:#ffb060;text-shadow:0 0 6px rgba(255,140,40,.7);opacity:0;transition:opacity 1.5s}
+.slide.active .ph[data-date]::after{opacity:.9;transition-delay:1.8s}
+.single img{width:auto;height:auto;max-width:min(90vw,900px);max-height:calc(var(--vh)*66)}
+.single.tall img{max-height:calc(var(--vh)*70)}
+[data-theme=sepia] .ph img{filter:sepia(.3) saturate(.9)}
+
+/* dos fotos */
+.duo{display:flex;align-items:center;justify-content:center;gap:14px}
+.duo .ph{height:min(calc(var(--vh)*62),56vw);aspect-ratio:3/4}
+.duo .ph:nth-child(2){margin-top:calc(var(--vh)*8)}
+.duo.land .ph{height:min(calc(var(--vh)*48),33vw);aspect-ratio:4/3}
+@media (orientation:portrait){
+  .duo{flex-direction:column;gap:12px}
+  .duo .ph{height:min(calc(var(--vh)*34),58vw)}
+  .duo .ph:nth-child(1){transform:translateX(-9vw)}
+  .duo .ph:nth-child(2){margin-top:0;transform:translateX(9vw)}
+  .duo.land .ph{height:min(calc(var(--vh)*32),62vw)}
+  .duo.land .ph:nth-child(1){transform:translateX(-4vw)}
+  .duo.land .ph:nth-child(2){transform:translateX(4vw)}
+}
+
+/* tres fotos */
+.trio{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:10px;
+  width:min(92vw,calc(var(--vh)*80));height:min(calc(var(--vh)*66),120vw)}
+.trio .ph:first-child{grid-row:1/3}
+.trio .ph{height:100%;width:100%}
+
+/* polaroids */
+.polas{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(12px,2.4vw,30px);justify-content:center;align-items:center}
+.polas.two{grid-template-columns:repeat(2,auto)}
+.pol{background:#f3eee4;padding:8px 8px 40px;width:min(19vw,calc(var(--vh)*38));position:relative;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.75)}
+.polas.two .pol{width:min(30vw,calc(var(--vh)*40))}
+.pol.r{transform:rotate(var(--rot,0deg)) translateY(30px)}
+.slide.active .pol.r{transform:rotate(var(--rot,0deg))}
+.pol .ph{aspect-ratio:3/4;box-shadow:none}
+.pol .ph.sq{aspect-ratio:1/1}
+.pol span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-family:var(--hand);font-size:clamp(17px,4.4vw,22px);color:#4a3a2c;line-height:1.1}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(240,225,190,.55);
+  transform:rotate(calc(var(--rot,0deg) * -1.4));box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:1}
+@media (orientation:portrait){
+  .polas{grid-template-columns:repeat(2,auto);gap:16px 14px}
+  .pol{width:min(41vw,calc(var(--vh)*25))}
+  .polas.two .pol{width:min(42vw,calc(var(--vh)*34))}
+}
+
+/* tira de película */
+.film{position:relative;width:100vw;margin:0 -20px;padding:30px 0;background:#000;overflow:hidden}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:repeating-linear-gradient(90deg,transparent 0 12px,#e9dcc0 12px 26px,transparent 26px 38px);opacity:.8}
+.film::before{top:10px}.film::after{bottom:10px}
+.film .track{display:flex;gap:12px;width:max-content;animation:roll 40s linear infinite}
+.film .ph{height:min(calc(var(--vh)*42),66vw);aspect-ratio:3/4}
+.film .ph img{transform:none!important}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* cosas pequeñas */
+.thing{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,60px);max-width:1000px}
+.thing .ph{height:min(calc(var(--vh)*62),48vw);aspect-ratio:3/4}
+.thing .ph.land{aspect-ratio:4/3;height:min(calc(var(--vh)*50),36vw)}
+.thing p{font-size:clamp(24px,6vw,40px);line-height:1.25;font-style:italic;max-width:420px;text-align:left}
+.thing p small{display:block;font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+@media (orientation:portrait){
+  .thing{flex-direction:column;gap:22px}
+  .thing .ph{height:min(calc(var(--vh)*52),104vw)}
+  .thing .ph.land{height:auto;width:min(90vw,calc(var(--vh)*58))}
+  .thing p{text-align:center}
+}
+
+.toon{height:min(calc(var(--vh)*58),110vw);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(232,180,166,.35)}
+.toon video{width:100%;height:100%;object-fit:cover}
+
+/* marcos del futuro */
+.future{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(92vw,calc(var(--vh)*72))}
+.future div{aspect-ratio:3/4;border:1.5px dashed rgba(90,50,30,.5);display:flex;align-items:center;justify-content:center;padding:10px;
+  font-family:var(--hand);font-size:clamp(16px,4.2vw,24px);line-height:1.15;color:rgba(80,40,25,.8);background:rgba(255,245,230,.3)}
+.future div:nth-child(2){margin-top:calc(var(--vh)*5)}
+
+/* carta */
+.letter{position:relative;width:min(92vw,680px);max-height:calc(var(--vh)*100 - 150px);overflow-y:auto;overscroll-behavior:contain;
+  padding:34px clamp(22px,6vw,60px) 30px clamp(34px,8vw,74px);text-align:left;
+  background:repeating-linear-gradient(transparent 0 39px, rgba(120,140,170,.16) 39px 40px),
+   radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.6), transparent 60%),#f7efdc;
+  background-attachment:local;
+  box-shadow:0 40px 90px -40px rgba(60,40,20,.6), inset 0 0 70px rgba(160,120,70,.18);
+  font-family:var(--hand);font-size:clamp(22px,5.4vw,28px);line-height:40px;color:#2d2a4a;scrollbar-width:none}
+.letter::-webkit-scrollbar{display:none}
+.letter .margin{position:absolute;left:clamp(20px,5vw,50px);top:0;bottom:0;width:1px;background:rgba(200,90,90,.3)}
+.letter p{margin:0 0 40px}
+.letter p.step{display:none}
+.letter p.step.shown{display:block;animation:ink 2.6s ease forwards}
+@keyframes ink{from{opacity:0;-webkit-mask-position:100% 0;mask-position:100% 0}to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
+.letter p.step.shown{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:260% 100%;
+  mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-size:260% 100%}
+.letter .pin{float:right;width:clamp(92px,24vw,140px);margin:-8px -6px 10px 14px;transform:rotate(6deg);background:#fbf7ef;padding:6px 6px 22px;
+  box-shadow:0 12px 26px -10px rgba(60,40,20,.5);position:relative}
+.letter .pin .ph{aspect-ratio:3/4;box-shadow:none}
+.letter .pin::before{content:"";position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e07a6e,#8c2f28);z-index:2}
+.letter .closing{text-align:right;margin-bottom:0}
+.letter .closing b{display:block;font-family:var(--sign);font-weight:400;font-size:1.6em;margin-top:6px}
+.letter-hint{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#a0662f;opacity:.7}
+
+/* final */
+.slide.finale{padding:0}
+.finale img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  clip-path:inset(30% 30% round 6px);filter:grayscale(1) blur(8px) brightness(.55);transform:scale(1.15);
+  transition:clip-path 7s cubic-bezier(.65,0,.25,1),filter 6s ease,transform 9s ease}
+.finale.play img{clip-path:inset(0 0 round 0);filter:none;transform:scale(1)}
+.finale .vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.5) 100%)}
+.finale .stamp{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 90px);left:0;right:0;font-family:var(--sans);font-size:11px;letter-spacing:.5em;
+  color:var(--gold2);opacity:0;transition:opacity 2s}
+.finale.play .stamp{opacity:.85;transition-delay:6.5s}
+.signature{font-family:var(--sign);font-size:clamp(48px,13vw,86px);color:var(--gold2);line-height:1.1}
+.signature small{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(20px,5vw,28px);color:rgba(244,236,220,.8);margin-bottom:6px}
+.heart{width:22px;height:22px;color:var(--rose);animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.tiny{font-family:var(--sans);font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold)}
+.again{background:none;border:none;color:rgba(244,236,220,.55);font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  border-bottom:1px solid rgba(244,236,220,.3);padding:6px 0 4px;cursor:pointer}
+
+/* ---------- interfaz ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:60;transition:width .6s ease}
+.ui{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px calc(env(safe-area-inset-bottom) + 14px);pointer-events:none;opacity:0;transition:opacity 1s}
+.ui.show{opacity:1}
+.navbtn{pointer-events:auto;width:50px;height:50px;border-radius:50%;border:1px solid rgba(216,183,122,.45);background:rgba(11,10,9,.45);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--gold2);font-size:24px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform .2s,opacity .3s}
+.navbtn:active{transform:scale(.92)}
+.navbtn[disabled]{opacity:.2}
+#chapterTag{flex:1;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.8;
+  padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+body.light #chapterTag{color:#8a5a2c;text-shadow:none}
+#soundBtn{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:60;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(216,183,122,.45);background:rgba(11,10,9,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  cursor:pointer;display:none;align-items:center;justify-content:center}
+#soundBtn.show{display:flex}
+#soundBtn .bars{display:flex;gap:3px;align-items:flex-end;height:14px}
+#soundBtn .bars i{display:block;width:2px;background:var(--gold2);height:4px}
+#soundBtn.playing .bars i{animation:eq 1.1s ease-in-out infinite}
+#soundBtn.playing .bars i:nth-child(2){animation-delay:.2s}
+#soundBtn.playing .bars i:nth-child(3){animation-delay:.45s}
+#soundBtn.playing .bars i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#1c1612 0%,#070605 75%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1.8s ease,visibility 1.8s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .kicker{font-family:var(--sans);font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fadeUp 2s .4s forwards}
+#intro h1{font-weight:300;font-size:clamp(44px,12vw,104px);line-height:.98;margin:22px 0 18px;opacity:0;animation:fadeUp 2.4s 1s forwards}
+#intro h1 em{font-style:italic;color:var(--gold2)}
+#intro .para{font-family:var(--hand);font-size:clamp(26px,7vw,34px);color:var(--rose);opacity:0;animation:fadeUp 2s 2s forwards}
+#intro button{margin-top:44px;font-family:var(--sans);font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--cream);background:none;
+  border:1px solid rgba(216,183,122,.6);padding:17px 30px 17px 34px;cursor:pointer;opacity:0;animation:fadeUp 2s 3s forwards}
+#intro button:active{background:var(--gold);color:var(--ink)}
+#intro .sub{margin-top:16px;font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:rgba(244,236,220,.45);opacity:0;animation:fadeUp 2s 3.4s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){.grain,.bg img,.film .track{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg on" data-t="c1"><img data-src="fotos/f16.jpg" alt=""></div>
+<div class="bg" data-t="night"></div>
+<div class="bg" data-t="trail"></div>
+<div class="bg" data-t="sepia"></div>
+<div class="bg" data-t="rose"></div>
+<div class="bg" data-t="paper"></div>
+<div class="bg" data-t="dawn"></div>
+<div class="bg" data-t="finale"><img data-src="fotos/f42.jpg" alt=""></div>
+<div class="grain"></div>
+
+<div id="progress"></div>
+<button id="soundBtn" aria-label="Música"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<div class="ui" id="ui">
+  <button class="navbtn" id="prevBtn" aria-label="Anterior">‹</button>
+  <div id="chapterTag"></div>
+  <button class="navbtn" id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+<audio id="song" src="musica.mp3" preload="auto" loop></audio>
+
+<div id="intro">
+  <div class="kicker">Capítulo especial</div>
+  <h1>Una historia<br>llamada <em>nosotros</em></h1>
+  <div class="para">para Gimena</div>
+  <button id="startBtn">Comenzar</button>
+  <div class="sub">sube el volumen · toca la pantalla para avanzar</div>
+</div>
+
+<main id="deck">
+
+<!-- ===================== I ===================== -->
+<section class="slide card" data-theme="c1" data-ch="I · Antes de nosotros">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">I</div>
+  <h2 class="r d2">Antes de nosotros</h2>
+  <div class="hint r d4">toca a la derecha para avanzar ›</div>
+</section>
+<section class="slide" data-theme="c1" data-ch="I · Antes de nosotros"><p class="line r">Qué curioso es el tiempo, ¿verdad?</p></section>
+<section class="slide" data-theme="c1" data-ch="I · Antes de nosotros"><p class="line r">Hay días que parecen iguales a todos los demás, <br>hasta que sucede algo que termina cambiando <br>la manera en que recordamos nuestra propia vida.</p></section>
+<section class="slide" data-theme="c1" data-ch="I · Antes de nosotros"><p class="line small r">Caminos que se cruzan. Coincidencias que nadie planea. <br>Un día cualquiera que deja de serlo.</p></section>
+<section class="slide" data-theme="c1" data-ch="I · Antes de nosotros"><p class="line big r">Y entre tantas casualidades, <br>llegaste tú.</p></section>
+<section class="slide" data-theme="c1" data-ch="I · Antes de nosotros"><p class="line r">No sabía cuántos recuerdos nos esperaban, <br>cuántas fotografías terminaríamos guardando <br>ni cuántas historias tendríamos para contar.</p></section>
+<section class="slide" data-theme="c1" data-ch="I · Antes de nosotros">
+  <figure class="ph single tall r"><img data-src="fotos/f02.jpg" width="900" height="1600" alt=""></figure>
+</section>
+<section class="slide" data-theme="c1" data-ch="I · Antes de nosotros"><p class="line r">Solamente sé que, desde entonces, <br>hay una parte de mi historia <br><span class="gold">que lleva tu nombre.</span></p></section>
+
+<!-- ===================== II ===================== -->
+<section class="slide card" data-theme="night" data-ch="II · Cuando los recuerdos…">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">II</div>
+  <h2 class="r d2">Cuando los recuerdos comenzaron <br>a tener tu nombre</h2>
+</section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…"><p class="line r">Hay fotografías que parecen guardar <br>mucho más de lo que muestran.</p></section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…">
+  <figure class="ph single r" data-date="28 · 01 · 2025"><img data-src="fotos/f10.jpg" width="1440" height="1920" alt=""></figure>
+</section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…"><p class="line r">A veces miro una imagen <br>y no veo solamente dos personas.</p></section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…">
+  <div class="duo">
+    <figure class="ph r" data-date="28 · 03 · 2025"><img data-src="fotos/f13.jpg" alt=""></figure>
+    <figure class="ph r d1" data-date="28 · 03 · 2025"><img data-src="fotos/f14.jpg" alt=""></figure>
+  </div>
+</section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…"><p class="line r">Vuelvo a escuchar las risas, <br>recuerdo las conversaciones, <br>los instantes inesperados…</p></section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…">
+  <div class="polas">
+    <div class="pol r" style="--rot:-4deg"><div class="ph"><img data-src="fotos/f09.jpg" alt=""></div><span>enero, con alas</span></div>
+    <div class="pol r d1" style="--rot:3deg"><div class="ph"><img data-src="fotos/f12.jpg" alt=""></div><span>esa misma noche</span></div>
+    <div class="pol r d2" style="--rot:-2deg"><div class="ph"><img data-src="fotos/f01.jpg" alt=""></div><span>marzo, frente al mar</span></div>
+    <div class="pol r d3" style="--rot:4deg"><div class="ph"><img data-src="fotos/f15.jpg" alt=""></div><span>ese beso</span></div>
+  </div>
+</section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…"><p class="line r">…y hasta esas pequeñas cosas <br>que quizá para el resto del mundo <br>no significan demasiado.</p></section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…">
+  <div class="trio">
+    <figure class="ph r" data-date="15 · 05 · 2025"><img data-src="fotos/f17.jpg" alt=""></figure>
+    <figure class="ph r d1" data-date="28 · 05 · 2025"><img data-src="fotos/f18.jpg" alt=""></figure>
+    <figure class="ph r d2" data-date="15 · 08 · 2025"><img data-src="fotos/f03.jpg" alt=""></figure>
+  </div>
+</section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…"><p class="line big r">Pero para mí lo significan todo.</p></section>
+<section class="slide" data-theme="night" data-ch="II · Cuando los recuerdos…"><p class="line r">Porque tienen algo que las hace diferentes: <br><span class="gold">estabas tú.</span></p></section>
+
+<!-- ===================== III ===================== -->
+<section class="slide card" data-theme="trail" data-ch="III · Nuestras locuras">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">III</div>
+  <h2 class="r d2">Nuestras locuras, <br>nuestros caminos</h2>
+</section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras"><p class="line r">¿Recuerdas aquella locura de caminar durante horas <br>para encontrar <span class="gold">una nueva aventura</span>?</p></section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras">
+  <figure class="ph single r" data-date="18 · 07 · 2025"><img data-src="fotos/f19.jpg" width="1440" height="1920" alt=""></figure>
+</section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras"><p class="line r">A veces pienso que nuestras mejores historias nacen precisamente así: <br>sin saber exactamente qué nos espera, <br>cansándonos, riéndonos…</p></section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras"><p class="line small r">…y descubriendo que incluso el camino más largo <br>puede convertirse en un recuerdo maravilloso <br>cuando lo compartimos.</p></section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras">
+  <div class="polas">
+    <div class="pol r" style="--rot:-5deg"><div class="ph"><img data-src="fotos/f26.jpg" alt=""></div><span>cero seriedad</span></div>
+    <div class="pol r d1" style="--rot:3deg"><div class="ph"><img data-src="fotos/f27.jpg" alt=""></div><span>lo dicho</span></div>
+    <div class="pol r d2" style="--rot:-2deg"><div class="ph"><img data-src="fotos/f23.jpg" alt=""></div><span>sin comentarios</span></div>
+    <div class="pol r d3" style="--rot:4deg"><div class="ph"><img data-src="fotos/f24.jpg" alt=""></div><span>nuestra cara oficial</span></div>
+  </div>
+</section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras">
+  <div class="polas">
+    <div class="pol r" style="--rot:3deg"><div class="ph"><img data-src="fotos/f25.jpg" alt=""></div><span>sobre ruedas</span></div>
+    <div class="pol r d1" style="--rot:-4deg"><div class="ph"><img data-src="fotos/f34.jpg" alt=""></div><span>chalecos puestos</span></div>
+    <div class="pol r d2" style="--rot:2deg"><div class="ph"><img data-src="fotos/f29.jpg" alt=""></div><span>un corazón de nieve</span></div>
+    <div class="pol r d3" style="--rot:-3deg"><div class="ph"><img data-src="fotos/f33.jpg" alt=""></div><span>entre cerros</span></div>
+  </div>
+</section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras"><p class="line r">Quizá no todas las aventuras sean sencillas, <br>pero qué bonito es tener a alguien con quien convertirlas <br>en historias que algún día volveremos a contar.</p></section>
+<section class="slide" data-theme="trail" data-ch="III · Nuestras locuras"><p class="line big r">Y si algo tengo claro, <br>es que todavía quiero perderme <br>en muchos caminos contigo.</p></section>
+
+<!-- ===================== IV ===================== -->
+<section class="slide card" data-theme="sepia" data-ch="IV · Noviembre">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">IV</div>
+  <h2 class="r d2">Noviembre y esos días <br>que quiero volver a vivir</h2>
+</section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre"><p class="line r">El noviembre que vivimos <br>no fue simplemente otro mes en el calendario.</p></section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre"><p class="line big r">Fue un noviembre contigo.</p></section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre">
+  <figure class="ph single r" data-date="27 · 11 · 2026"><img data-src="fotos/f08.jpg" width="1200" height="1600" alt=""></figure>
+</section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre"><p class="line r">Con nuestras aventuras, nuestras ocurrencias, nuestras caminatas <br>y esos momentos que parecían pequeños mientras sucedían, <br>pero que hoy guardo con muchísimo cariño.</p></section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre">
+  <div class="film r">
+    <div class="track">
+      <div class="ph"><img data-src="fotos/f43.jpg" alt=""></div><div class="ph"><img data-src="fotos/f08.jpg" alt=""></div><div class="ph"><img data-src="fotos/f44.jpg" alt="" style="object-position:30% 50%"></div>
+      <div class="ph"><img data-src="fotos/f43.jpg" alt=""></div><div class="ph"><img data-src="fotos/f08.jpg" alt=""></div><div class="ph"><img data-src="fotos/f44.jpg" alt="" style="object-position:30% 50%"></div>
+      <div class="ph"><img data-src="fotos/f43.jpg" alt=""></div><div class="ph"><img data-src="fotos/f08.jpg" alt=""></div><div class="ph"><img data-src="fotos/f44.jpg" alt="" style="object-position:30% 50%"></div>
+      <div class="ph"><img data-src="fotos/f43.jpg" alt=""></div><div class="ph"><img data-src="fotos/f08.jpg" alt=""></div><div class="ph"><img data-src="fotos/f44.jpg" alt="" style="object-position:30% 50%"></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre"><p class="line r">Y si pudiera pedirle algo al tiempo, <br>sería que me permitiera volver a vivir algunos de esos días.</p></section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre"><p class="line small r">No para cambiarlos.</p></section>
+<section class="slide" data-theme="sepia" data-ch="IV · Noviembre"><p class="line big r">Sino para abrazarte un poquito más, <br>mirarte un poquito más</p><p class="line r d2">y disfrutar sabiendo lo afortunado que soy de tenerte.</p></section>
+
+<!-- ===================== V ===================== -->
+<section class="slide card" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">V</div>
+  <h2 class="r d2">Las cosas que amo <br>y que quizá no siempre te digo</h2>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo"><p class="line r">Quiero que sepas que no solamente amo <br>los grandes momentos contigo.</p><p class="line big r d2">También las pequeñas cosas.</p></section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="thing"><figure class="ph land r" data-date="23 · 07 · 2025"><img data-src="fotos/f20.jpg" alt=""></figure>
+  <p class="r d1"><small>uno</small>Esas conversaciones que no necesitan un motivo.</p></div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="thing"><figure class="ph land r" data-date="03 · 11 · 2025"><img data-src="fotos/f30.jpg" alt=""></figure>
+  <p class="r d1"><small>dos</small>Las risas que aparecen de repente, sin pedir permiso.</p></div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="thing"><figure class="ph r" data-date="30 · 08 · 2025"><img data-src="fotos/f22.jpg" alt=""></figure>
+  <p class="r d1"><small>tres</small>Los cariños, sobre todo los que llegan cuando menos los espero.</p></div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="thing"><figure class="ph r" data-date="21 · 08 · 2025"><img data-src="fotos/f21.jpg" alt=""></figure>
+  <p class="r d1"><small>cuatro</small>Compartir hasta lo más simple como si fuera un gran plan.</p></div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="thing"><figure class="ph r" data-date="06 · 04 · 2026"><img data-src="fotos/f37.jpg" alt=""></figure>
+  <p class="r d1"><small>cinco</small>La tranquilidad de tenerte cerca.</p></div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo"><p class="line r">Quizá no siempre lo digo, <br>pero lo noto todo: la manera en que conviertes <br>un día cualquiera en uno que quiero recordar.</p></section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="duo">
+    <figure class="ph r" data-date="22 · 12 · 2025"><img data-src="fotos/f35.jpg" alt=""></figure>
+    <figure class="ph r d1" data-date="28 · 01 · 2026"><img data-src="fotos/f36.jpg" alt=""></figure>
+  </div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo"><p class="line r">Y la felicidad de saber que existe alguien <br>con quien quiero seguir compartiendo mis días.</p></section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <div class="polas two">
+    <div class="pol r" style="--rot:-3deg"><div class="ph"><img data-src="fotos/f28.jpg" alt="" style="object-position:60% 50%"></div><span>con antojo y beso</span></div>
+    <div class="pol r d1" style="--rot:3deg"><div class="ph"><img data-src="fotos/f06.jpg" alt=""></div><span>así, abrazados</span></div>
+  </div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <p class="line small r">Tanto, que hasta en dibujo se nos nota.</p>
+  <div class="toon r d1"><video data-src="fotos/caricatura.mp4" muted loop playsinline preload="none"></video></div>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo">
+  <figure class="ph single r" data-date="28 · 01 · 2025"><img data-src="fotos/f11.jpg" width="1440" height="1920" alt=""></figure>
+</section>
+<section class="slide" data-theme="rose" data-ch="V · Las cosas que amo"><p class="line r">No necesito que cada día sea extraordinario.</p><p class="line big r d2">Muchas veces me basta <br>con que sea un día contigo.</p></section>
+
+<!-- ===================== VI ===================== -->
+<section class="slide card" data-theme="paper" data-ch="VI · Una carta">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">VI</div>
+  <h2 class="r d2">Una carta que nunca <br>terminaría de escribir</h2>
+  <p class="lead r d3">Aquí ya no hay cámaras. <br>Solo papel, tinta y lo que siento.</p>
+</section>
+<section class="slide" data-theme="paper" data-ch="VI · Una carta" id="letterSlide">
+  <article class="letter r" id="letter">
+    <div class="margin"></div>
+    <div class="pin"><div class="ph"><img data-src="fotos/f41.jpg" alt=""></div></div>
+    <p class="step" style="font-size:1.2em">Mi amor:</p>
+    <p class="step">Si algún día te preguntas cuánto significas para mí, quisiera que volvieras a este pequeño lugar.</p>
+    <p class="step">Aquí guardé algunos de nuestros días, pero detrás de cada imagen hay algo que las palabras nunca terminan de alcanzar.</p>
+    <p class="step">Gracias por cada sonrisa, por cada camino recorrido a tu lado y por permitirme formar parte de tu historia.</p>
+    <p class="step">No quiero prometerte una vida en la que todo sea perfecto. Prefiero ofrecerte algo más sincero: mis ganas de seguir construyendo, aprendiendo, creciendo y eligiéndonos.</p>
+    <p class="step">Quiero estar presente en tus días buenos y también en aquellos en los que el mundo pese un poquito más.</p>
+    <p class="step">Quiero seguir conociéndote, descubrir nuevas versiones de ti y encontrar, una y otra vez, razones nuevas para enamorarme de la persona que eres.</p>
+    <p class="step">Te quiero por lo que somos y por todo lo que todavía podemos llegar a ser.</p>
+    <p class="step closing">Con todo mi corazón,<b>Lui</b></p>
+  </article>
+  <div class="letter-hint r d2">toca para seguir leyendo</div>
+</section>
+
+<!-- ===================== VII ===================== -->
+<section class="slide card" data-theme="dawn" data-ch="VII · Lo que nos espera">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">VII</div>
+  <h2 class="r d2">Todo lo que todavía <br>nos espera</h2>
+</section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera"><p class="line r">Me emociona pensar en todo <br>lo que todavía no conocemos.</p></section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera">
+  <figure class="ph single r" data-date="08 · 07 · 2026"><img data-src="fotos/f07.jpg" width="1920" height="1440" alt=""></figure>
+</section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera">
+  <div class="trio">
+    <figure class="ph r" data-date="30 · 09 · 2025"><img data-src="fotos/f04.jpg" alt=""></figure>
+    <figure class="ph r d1" data-date="25 · 11 · 2025"><img data-src="fotos/f31.jpg" alt=""></figure>
+    <figure class="ph r d2" data-date="08 · 05 · 2026"><img data-src="fotos/f39.jpg" alt=""></figure>
+  </div>
+</section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera">
+  <div class="duo land">
+    <figure class="ph r" data-date="16 · 10 · 2025"><img data-src="fotos/f05.jpg" alt=""></figure>
+    <figure class="ph r d1" data-date="25 · 11 · 2025"><img data-src="fotos/f32.jpg" alt=""></figure>
+  </div>
+</section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera"><p class="line r">Los lugares a los que iremos, <br>las conversaciones que todavía tendremos <br>y las aventuras que algún día recordaremos entre risas.</p></section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera">
+  <figure class="ph single r" data-date="14 · 04 · 2026"><img data-src="fotos/f38.jpg" width="1920" height="1440" alt=""></figure>
+</section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera">
+  <p class="line small r">…y las fotografías que aún no existen.</p>
+  <div class="future">
+    <div class="r d1">un lugar al que todavía no fuimos</div>
+    <div class="r d2">otro noviembre</div>
+    <div class="r d3">la foto que aún no nos tomamos</div>
+  </div>
+</section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera"><p class="line r">Quiero más noviembres, más diciembres, <br>más caminatas sin rumbo <br>y más historias que solamente nosotros podamos entender.</p></section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera">
+  <figure class="ph single r" data-date="10 · 06 · 2026"><img data-src="fotos/f40.jpg" width="1920" height="1440" alt=""></figure>
+</section>
+<section class="slide" data-theme="dawn" data-ch="VII · Lo que nos espera"><p class="line r">No conozco todas las páginas que nos esperan, <br>pero sí sé con quién me gustaría seguir escribiéndolas.</p><p class="line big r d2">Contigo.</p></section>
+
+<!-- ===================== VIII ===================== -->
+<section class="slide card" data-theme="night" data-ch="VIII · Nuestro aniversario">
+  <div class="num r">Capítulo</div>
+  <div class="roman r d1">VIII</div>
+  <h2 class="r d2">Nuestro aniversario, <br>nuestra historia</h2>
+</section>
+<section class="slide finale" data-theme="finale-photo" data-ch="VIII · Nuestro aniversario">
+  <img data-src="fotos/f42.jpg" alt="">
+  <div class="vign"></div>
+  <div class="stamp">06 · 09 · 2026</div>
+</section>
+<section class="slide" data-theme="finale" data-ch="VIII · Nuestro aniversario"><p class="line r">Y si algún día el tiempo nos pregunta <br>qué hicimos con todos estos momentos, <br>espero que podamos responder que los vivimos.</p></section>
+<section class="slide" data-theme="finale" data-ch="VIII · Nuestro aniversario"><p class="line r">Que nos reímos, que nos aventuramos, que nos abrazamos, <br>que nos equivocamos, que aprendimos <br>y que, a pesar de todo, seguimos encontrando razones para elegirnos.</p></section>
+<section class="slide" data-theme="finale" data-ch="VIII · Nuestro aniversario"><p class="line r">Gracias por ser parte de mi vida, <span class="gold">Gimena</span>.</p><p class="line big r d2">Feliz aniversario, mi amor.</p></section>
+<section class="slide" data-theme="finale" data-ch="VIII · Nuestro aniversario"><p class="line r">No quiero que esta sea solamente una historia bonita que podamos recordar.</p><p class="line r d2"><span class="gold">Quiero que sea una historia que todavía nos quede muchísimo por vivir.</span></p></section>
+<section class="slide" data-theme="finale" data-ch="VIII · Nuestro aniversario"><div class="signature r"><small>Siempre tuyo,</small>Tu Lui</div></section>
+<section class="slide" data-theme="night" data-ch="Fin">
+  <p class="line r">Qué bonito es saber que, entre tantas personas y tantos caminos, <br>nuestras historias terminaron encontrándose.</p>
+  <svg class="heart r d2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.3 4.5 2.6.4.6 1.1.6 1.5 0 .9-1.3 2.3-2.6 4.5-2.6 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  <div class="tiny r d3">Continuará…</div>
+  <button class="again r d4" id="again">Volver a empezar</button>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const slides = $$('.slide'), bgs = $$('.bg');
+  const song = $('#song'), sbtn = $('#soundBtn'), ui = $('#ui'), tag = $('#chapterTag'), prog = $('#progress');
+  let cur = -1, lastNav = 0, started = false;
+
+  /* ---------- precarga progresiva ---------- */
+  const hydrate = el => el.querySelectorAll('[data-src]').forEach(m => { m.src = m.dataset.src; m.removeAttribute('data-src'); });
+  function preload(i){ for (let k = i; k <= i + 4; k++) if (slides[k]) hydrate(slides[k]); }
+  bgs.forEach(hydrate);
+  preload(0);
+
+  /* ---------- música ---------- */
+  let fadeTimer, baseVol = .55;
+  song.addEventListener('canplay', () => sbtn.classList.add('show'), {once:true});
+  song.addEventListener('error', () => sbtn.remove());
+  function fadeTo(target, ms){
+    clearInterval(fadeTimer);
+    const a = song.volume, t0 = performance.now();
+    fadeTimer = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      song.volume = a + (target - a) * k;
+      if (k >= 1){ clearInterval(fadeTimer); if (target === 0) song.pause(); }
+    }, 40);
+  }
+  function play(){ song.volume = 0; song.play().then(() => { sbtn.classList.add('playing'); fadeTo(baseVol, 4000); }).catch(() => {}); }
+  sbtn.addEventListener('click', e => { e.stopPropagation(); if (song.paused) play(); else { sbtn.classList.remove('playing'); fadeTo(0, 1200); } });
+
+  /* ---------- navegación ---------- */
+  function go(i, dir = 1){
+    if (i < 0 || i >= slides.length || i === cur) return;
+    const old = slides[cur];
+    if (old){
+      old.classList.remove('active', 'play');
+      old.querySelectorAll('video').forEach(v => v.pause());
+    }
+    cur = i;
+    const s = slides[i];
+    preload(i);
+    const steps = [...s.querySelectorAll('.step')];
+    if (steps.length){
+      steps.forEach((p, k) => p.classList.toggle('shown', dir < 0 || k === 0));
+      const L = s.querySelector('.letter'); if (L) L.scrollTop = dir < 0 ? L.scrollHeight : 0;
+    }
+    s.classList.add('active');
+    if (s.classList.contains('finale')) setTimeout(() => s === slides[cur] && s.classList.add('play'), 250);
+    s.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+
+    const theme = s.dataset.theme === 'finale-photo' ? 'finale' : s.dataset.theme;
+    bgs.forEach(b => b.classList.toggle('on', b.dataset.t === theme));
+    document.body.classList.toggle('light', theme === 'paper' || theme === 'dawn');
+    tag.textContent = s.dataset.ch;
+    prog.style.width = ((i + 1) / slides.length * 100) + '%';
+    $('#prevBtn').disabled = i === 0;
+    $('#nextBtn').disabled = i === slides.length - 1;
+
+    // la música acompaña sin imponerse en la carta y el final
+    const v = /^VIII|Fin/.test(s.dataset.ch) ? .38 : theme === 'paper' ? .42 : .55;
+    if (v !== baseVol){ baseVol = v; if (!song.paused) fadeTo(v, 2500); }
+  }
+  function next(){
+    const s = slides[cur];
+    const hidden = s && s.querySelector('.step:not(.shown)');
+    if (hidden){
+      hidden.classList.add('shown');
+      const L = s.querySelector('.letter');
+      setTimeout(() => L.scrollTo({top: L.scrollHeight, behavior: 'smooth'}), 60);
+      return;
+    }
+    go(cur + 1, 1);
+  }
+  function prev(){ go(cur - 1, -1); }
+  const throttled = fn => () => { const t = Date.now(); if (t - lastNav < 380) return; lastNav = t; fn(); };
+  const tNext = throttled(next), tPrev = throttled(prev);
+
+  $('#nextBtn').addEventListener('click', e => { e.stopPropagation(); tNext(); });
+  $('#prevBtn').addEventListener('click', e => { e.stopPropagation(); tPrev(); });
+  $('#again').addEventListener('click', e => { e.stopPropagation(); go(0, 1); });
+
+  // tocar: lado izquierdo = atrás, resto = adelante
+  let swiped = false;
+  $('#deck').addEventListener('click', e => {
+    if (!started || swiped) { swiped = false; return; }
+    (e.clientX < innerWidth * .3) ? tPrev() : tNext();
+  });
+  // deslizar con el dedo (opcional)
+  let sx = 0, sy = 0;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchend', e => {
+    if (!started) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4){ swiped = true; dx < 0 ? tNext() : tPrev(); setTimeout(() => swiped = false, 400); }
+  }, {passive:true});
+  addEventListener('keydown', e => {
+    if (!started) return;
+    if (['ArrowRight', ' ', 'Enter', 'PageDown'].includes(e.key)){ e.preventDefault(); tNext(); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)){ e.preventDefault(); tPrev(); }
+  });
+
+  /* ---------- inicio ---------- */
+  $('#startBtn').addEventListener('click', () => {
+    started = true;
+    $('#intro').classList.add('gone');
+    ui.classList.add('show');
+    play();
+    go(0, 1);
+  });
+})();
+</script>
+</body>
+</html>
